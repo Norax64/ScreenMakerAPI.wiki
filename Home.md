@@ -119,3 +119,24 @@ AddFrame(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0, 100, 220
 ```C#
 AddProgressBar(new Vector2(0.5f, 0.5f), new Vector2(0.8f, 0.05f), new Color(255, 0, 0), new Color(0, 255, 0), 1.0f, bordercol: new Color(0, 100, 220));
 ```
+
+### AddGraph
+
+`AddGraphBar(pos, size, values, align, color1, bordercol)`
+
+`Vector2 pos` position on screen (ratio between 0 to 1 or pixel)
+
+`Vector2 size` size on screen (ratio between 0 to 1 or pixel)
+
+`List<float> values` ratio list
+
+`TextAlignment align` alignment
+
+`Color color1` graph color
+
+`Color bordercol` add colored frame
+
+```C#
+var RatioList = new List<float>() { 0.2f, 0.34f, 0.5f, 0.25f, 0.8f, 0.95f, 0.6f, 0.4f, 0.3f, 0.1f};
+AddGraph(new Vector2(0.5f, 0.5f), new Vector2(0.6f, 0.3f), RatioList, Color.White, bordercol: new Color(0, 100, 220));
+```
