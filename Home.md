@@ -2,16 +2,80 @@
 
 ScreenMakerAPI allows you to easily create custom screens with sprites for mods and pb scripts
 
-## Possibilities
-  * Add text
-  * Add image
-  * Add frame
-  * Add progress bar
-  * Add graph
-
 ## Getting started
 
-1. Create SceenMakerAPI Screen = new ScreenMakerAPI(surface) // surface is IMyTextSurface of the current screen
-2. Use Screen.ShowGrid() to draw grid on screen for help you
-3. Add content (text, image ...)
-4. Update screen with Screen.Dispose()
+1. Add "using ScreenMakerAPI;"
+2. Create instance "SceenMakerAPI Screen = new ScreenMakerAPI(surface)" (surface is IMyTextSurface of the current screen)
+3. Use "Screen.ShowGrid()" to draw grid on screen for help you
+4. Add content (text, image ...)
+5. Update screen with "Screen.Dispose()"
+
+***
+
+### AddText
+
+`AddText(text, pos, size, align, fontId, color1, color2, ratio)`
+
+`string text` custom text
+
+`Vector2 pos` position on screen (ratio between 0 to 1 or pixel)
+
+`float size` text size
+
+`string fontId` font Id
+
+`TextAlignment align` alignment
+
+`Color color1` Primary color
+
+`Color color2` Secondary color
+
+`float ratio` ratio between 0 to 1 to calc color with color1 and color2
+
+    Example: AddText("Hello Word !", new Vector2(0.5f, 0.5f), 1.0f, TextAlignment.CENTER, "White", new Color(255, 0, 0), new Color(0, 255, 0), 0.5f)`
+
+### AddTexture
+
+`AddTexture(sprite, pos, size, align, orient, color1, color2, ratio, preserveTextureRatio, testSprite)`
+
+`string sprite` texture name
+
+`Vector2 pos` position on screen (ratio between 0 to 1 or pixel)
+
+`Vector2 size` size on screen (ratio between 0 to 1 or pixel)
+
+`float orient` orientation in degre
+
+`TextAlignment align` alignment
+
+`Color color1` Primary color
+
+`Color color2` Secondary color
+
+`float ratio` ratio between 0 to 1 to calc color with color1 and color2
+
+`bool preserveTextureRatio` true if screen width is greater than height
+
+`bool testSprite` true if you want to raise an exception if the sprite does not exist
+
+    Example: AddTexture("", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f)`
+
+### AddFrame
+
+`AddFrame(pos, size, align, orient, color1, color2, ratio, background)`
+
+`Vector2 pos` position on screen (ratio between 0 to 1 or pixel)
+
+`Vector2 size` size on screen (ratio between 0 to 1 or pixel)
+
+`TextAlignment align` alignment
+
+`Color color1` Primary color
+
+`Color color2` Secondary color
+
+`float ratio` ratio between 0 to 1 to calc color with color1 and color2
+
+`bool background` transparent background linked to the defined color
+
+    Example: AddFrame(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0, 100, 220), true)`
