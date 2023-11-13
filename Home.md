@@ -5,20 +5,49 @@ ScreenMakerAPI allows you to easily create custom screens with sprites for mods 
 ## Getting started
 
 ```C#
-// 1. Add "using ScreenMakerAPI;"
-// 2. Create instance 
-SceenMakerAPI Screen = new ScreenMakerAPI(surface); // surface is IMyTextSurface of the current screen
-// 3. (optionnal) Draw grid on screen to help you 
-Screen.ShowGrid();
-// 4. Add content (text, image ...)
-Screen.AddText("Hello Word !", new Vector2(0.5f, 0.5f), 1.0f, TextAlignment.CENTER, "Monospace", Color.White);
-// 5. Update screen
-Screen.Dispose();
+using Sandbox.Game.GameSystems.TextSurfaceScripts;
+using System;
+using VRage.Game.ModAPI;
+using VRageMath;
+using ScreenMakerAPI;
+
+namespace ExampleScreenMakerAPI
+{
+    [MyTextSurfaceScript("ScreenMakerAPI", "ScreenMakerAPI")]
+    public class TSS_ScreenMakerAPI : MyTextSurfaceScriptBase
+    {
+        private readonly ScreenMakerAPI m_screen;
+        
+        public TSS_ScreenMakerAPI(IMyTextSurface surface, IMyCubeBlock block, Vector2 size) : base(surface, block, size)
+        {
+            m_screen = new ScreenMakerAPI(surface);
+        }
+        public override ScriptUpdate NeedsUpdate => ScriptUpdate.Update100;
+        public override void Dispose() => base.Dispose();
+        public override void Run()
+        {
+            try
+            {
+                m_screen.ShowGrid();
+                m_screen.AddText("Hello Word !", new Vector2(0.5f, 0.5f), 1.0f, TextAlignment.CENTER, "White", new Color(120, 120, 120));
+                m_screen.Dispose();
+            }
+            catch
+            {
+                MyAPIGateway.Utilities.ShowMessage("ScreenMakerAPI", e.Message);
+            }
+        }
+    }
+}
 ```
 
 ***
 
 ### AddText
+
+<details>
+
+<summary>Show</summary>
 
 `AddText(text, pos, size, align, fontId, color1, color2, ratio)`
 
@@ -42,7 +71,13 @@ Screen.Dispose();
 AddText("Hello Word !", new Vector2(0.5f, 0.5f), 1.0f, TextAlignment.CENTER, "White", new Color(255, 0, 0), new Color(0, 255, 0), 0.5f);
 ```
 
+</details>
+
 ### AddTexture
+
+<details>
+
+<summary>Show</summary>
 
 `AddTexture(sprite, pos, size, align, orient, color1, color2, ratio, preserveTextureRatio, testSprite)`
 
@@ -70,7 +105,13 @@ AddText("Hello Word !", new Vector2(0.5f, 0.5f), 1.0f, TextAlignment.CENTER, "Wh
 AddTexture("", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f);
 ```
 
+</details>
+
 ### AddFrame
+
+<details>
+
+<summary>Show</summary>
 
 `AddFrame(pos, size, align, color1, color2, ratio, background)`
 
@@ -92,7 +133,13 @@ AddTexture("", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f);
 AddFrame(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0, 100, 220), true);
 ```
 
+</details>
+
 ### AddProgressBar
+
+<details>
+
+<summary>Show</summary>
 
 `AddProgressBar(pos, size, align, gradient, tiles color1, color2, ratio, bordercol, backcol)`
 
@@ -120,7 +167,13 @@ AddFrame(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0, 100, 220
 AddProgressBar(new Vector2(0.5f, 0.5f), new Vector2(0.8f, 0.05f), new Color(255, 0, 0), new Color(0, 255, 0), 1.0f, bordercol: new Color(0, 100, 220));
 ```
 
+</details>
+
 ### AddGraph
+
+<details>
+
+<summary>Show</summary>
 
 `AddGraphBar(pos, size, values, align, color1, bordercol)`
 
@@ -140,3 +193,5 @@ AddProgressBar(new Vector2(0.5f, 0.5f), new Vector2(0.8f, 0.05f), new Color(255,
 var RatioList = new List<float>() { 0.2f, 0.34f, 0.5f, 0.25f, 0.8f, 0.95f, 0.6f, 0.4f, 0.3f, 0.1f};
 AddGraph(new Vector2(0.5f, 0.5f), new Vector2(0.6f, 0.3f), RatioList, Color.White, bordercol: new Color(0, 100, 220));
 ```
+
+</details>
