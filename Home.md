@@ -4,11 +4,17 @@ ScreenMakerAPI allows you to easily create custom screens with sprites for mods 
 
 ## Getting started
 
-1. Add "using ScreenMakerAPI;"
-2. Create instance "SceenMakerAPI Screen = new ScreenMakerAPI(surface)" (surface is IMyTextSurface of the current screen)
-3. Use "Screen.ShowGrid()" to draw grid on screen for help you
-4. Add content (text, image ...)
-5. Update screen with "Screen.Dispose()"
+```C#
+// 1. Add "using ScreenMakerAPI;"
+// 2. Create instance 
+SceenMakerAPI Screen = new ScreenMakerAPI(surface); // surface is IMyTextSurface of the current screen
+// 3. (optionnal) Draw grid on screen to help you 
+Screen.ShowGrid();
+// 4. Add content (text, image ...)
+Screen.AddText("Hello Word !", new Vector2(0.5f, 0.5f), 1.0f, TextAlignment.CENTER, "Monospace", Color.White);
+// 5. Update screen
+Screen.Dispose();
+```
 
 ***
 
