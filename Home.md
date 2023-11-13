@@ -32,7 +32,9 @@ ScreenMakerAPI allows you to easily create custom screens with sprites for mods 
 
 `float ratio` ratio between 0 to 1 to calc color with color1 and color2
 
-    Example: AddText("Hello Word !", new Vector2(0.5f, 0.5f), 1.0f, TextAlignment.CENTER, "White", new Color(255, 0, 0), new Color(0, 255, 0), 0.5f)`
+```C#
+AddText("Hello Word !", new Vector2(0.5f, 0.5f), 1.0f, TextAlignment.CENTER, "White", new Color(255, 0, 0), new Color(0, 255, 0), 0.5f);
+```
 
 ### AddTexture
 
@@ -58,11 +60,13 @@ ScreenMakerAPI allows you to easily create custom screens with sprites for mods 
 
 `bool testSprite` true if you want to raise an exception if the sprite does not exist
 
-    Example: AddTexture("", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f)`
+```C#
+AddTexture("", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f);
+```
 
 ### AddFrame
 
-`AddFrame(pos, size, align, orient, color1, color2, ratio, background)`
+`AddFrame(pos, size, align, color1, color2, ratio, background)`
 
 `Vector2 pos` position on screen (ratio between 0 to 1 or pixel)
 
@@ -78,4 +82,34 @@ ScreenMakerAPI allows you to easily create custom screens with sprites for mods 
 
 `bool background` transparent background linked to the defined color
 
-    Example: AddFrame(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0, 100, 220), true)`
+```C#
+AddFrame(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0, 100, 220), true);
+```
+
+### AddProgressBar
+
+`AddProgressBar(pos, size, align, gradient, tiles color1, color2, ratio, bordercol, backcol)`
+
+`Vector2 pos` position on screen (ratio between 0 to 1 or pixel)
+
+`Vector2 size` size on screen (ratio between 0 to 1 or pixel)
+
+`TextAlignment align` alignment
+
+`bool gradient` false = simple colored bar, true = gradient color bar
+
+`int tiles` number of tiles for gradient
+
+`Color color1` Primary color
+
+`Color color2` Secondary color
+
+`float ratio` ratio between 0 to 1 to calc color with color1 and color2
+
+`Color bordercol` add colored frame
+
+`Color backcol` add colored background
+
+```C#
+AddProgressBar(new Vector2(0.5f, 0.5f), new Vector2(0.8f, 0.05f), new Color(255, 0, 0), new Color(0, 255, 0), 1.0f, bordercol: new Color(0, 100, 220));
+```
